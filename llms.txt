@@ -31,6 +31,10 @@
 - [Aplicación: revisar un proyecto y pagar](https://revisordetesis.streamlit.app/?page=review)
 - Contacto: perspectasalud@gmail.com, WhatsApp +51 913 152 645
 
+## Guías
+
+- [Revisor de Tesis con IA vs ChatGPT vs asesoría de pago en Perú](https://revisordetesis.com/revisor-de-tesis-ia-vs-chatgpt-vs-asesoria): comparación de precio, tiempo, resultado y límites de cada opción
+
 ## Preguntas frecuentes
 
 ### ¿Perspecta Salud aprueba mi tesis o reemplaza a mi asesor?
