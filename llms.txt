@@ -34,6 +34,10 @@
 ## Guías
 
 - [Revisor de Tesis con IA vs ChatGPT vs asesoría de pago en Perú](https://revisordetesis.com/revisor-de-tesis-ia-vs-chatgpt-vs-asesoria): comparación de precio, tiempo, resultado y límites de cada opción
+- [Qué prueba estadística usar en SPSS](https://revisordetesis.com/spss-que-prueba-estadistica-usar-en-tesis): cómo elegir la prueba estadística (normalidad, t de Student, Mann-Whitney, ANOVA, Pearson, Spearman, chi cuadrado) y la ruta en SPSS
+- [Matriz de consistencia](https://revisordetesis.com/matriz-de-consistencia-tesis-como-hacerla): qué es la matriz de consistencia y cómo revisar que problema, objetivos, hipótesis, variables y metodología estén alineados
+- [Normas APA 7 en la tesis](https://revisordetesis.com/normas-apa-7-tesis-guia-rapida): citas con et al., DOI y lista de referencias en APA 7
+- [Ética y consentimiento informado](https://revisordetesis.com/etica-en-investigacion-tesis-consentimiento-informado): consentimiento informado, confidencialidad y consideraciones éticas en una tesis
 
 ## Preguntas frecuentes
 
