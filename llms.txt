@@ -1,0 +1,52 @@
+# Revisor de Tesis con IA | Perspecta Salud
+
+> Auditoría académica automatizada con inteligencia artificial para proyectos de tesis e investigación (pregrado, maestría y doctorado) en Perú. En minutos entrega un informe Word (.docx) editable con observaciones precisas en formato DONDE DICE / COLOCA, párrafos modelo listos para insertar y guía estadística paso a paso en SPSS. Es una herramienta de diagnóstico formativo: no redacta tesis completas, no reemplaza al asesor y no otorga calificaciones.
+
+## Qué audita
+
+- Coherencia científica
+- Metodología y tratamiento estadístico en SPSS
+- Antecedentes y literatura
+- Estilo de citación
+- Aspectos éticos
+
+## Precios (soles peruanos, PEN)
+
+- 1 evaluación: S/ 4.90
+- 3 evaluaciones: S/ 12.00
+- 5 evaluaciones: S/ 20.00
+- Pack Asesor 10 evaluaciones: S/ 35.00
+- Pack Asesor 25 evaluaciones: S/ 75.00
+- Muestra gratis: 1 revisión de prueba gratis por persona, entregada por correo electrónico
+- Pago con Mercado Pago; el código de acceso se entrega al instante en pantalla
+
+## Para quién es
+
+- Estudiantes universitarios de pregrado, maestría y doctorado en Perú que quieren auditar su tesis antes de entregarla a su asesor o jurado
+- Asesores de tesis que usan la auditoría como primer filtro de los trabajos que supervisan
+
+## Enlaces
+
+- [Sitio web](https://revisordetesis.com/)
+- [Aplicación: revisar un proyecto y pagar](https://revisordetesis.streamlit.app/?page=review)
+- Contacto: perspectasalud@gmail.com, WhatsApp +51 913 152 645
+
+## Preguntas frecuentes
+
+### ¿Perspecta Salud aprueba mi tesis o reemplaza a mi asesor?
+No. Es una herramienta de auditoría diagnóstica previa. No redacta tesis completas desde cero ni sustituye la dirección académica del asesor; identifica observaciones metodológicas y de coherencia a tiempo para presentar un trabajo impecable.
+
+### ¿El informe otorga una nota o calificación?
+No asigna calificaciones numéricas. El enfoque es 100% formativo: explica qué corregir y proporciona párrafos modelo listos para insertar.
+
+### ¿Qué tipo de trabajos académicos puede auditar?
+Proyectos de investigación, tesis en desarrollo y tesis finales en niveles de pregrado, maestría y doctorado.
+
+### ¿Cuánto tarda la revisión y qué recibo?
+La auditoría toma minutos. Se recibe un informe en Word (.docx) 100% editable que recorre la tesis sección por sección en formato DONDE DICE / COLOCA: la corrección exacta y el párrafo modelo listo para copiar y pegar, con guía paso a paso en SPSS.
+
+### ¿Cómo funcionan los paquetes de 3 y 5 evaluaciones?
+Al pagar se realiza la primera revisión de inmediato y el sistema genera en pantalla un código (ej. PACK-XXXXX) para usar las evaluaciones restantes cuando los próximos avances estén listos.
+
+### ¿Los archivos y datos están protegidos?
+Sí. Los archivos se procesan de forma privada y segura exclusivamente para generar el informe de auditoría. El informe final es un documento Word confidencial que solo recibe la persona usuaria.
