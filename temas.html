@@ -138,6 +138,7 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.03em}
 @media(max-width:900px){.topics,.lvl,.bundle{grid-template-columns:1fr}.bundle{padding:26px}}
 .picker{max-width:760px;margin:0 auto 20px;text-align:center}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}.chip{border:1px solid var(--line);background:#fff;color:var(--navy);font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.areaf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.areaf input{flex:1 1 240px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:14px Inter,sans-serif;background:#fff}.areaf .button{border:0;cursor:pointer;background:#C9A227;box-shadow:none;color:#1B2A4A;padding:12px 18px;border-radius:10px;font-size:14px}#areamsg{text-align:center;margin-bottom:14px}@media(max-width:700px){.topics{grid-template-columns:1fr}}
 #res .locked{grid-column:1/-1}#res .locked .blur{min-height:120px}
+#oktopics{margin-top:14px}.oktitle{font-weight:800;color:#1B2A4A;font-size:15px;margin:6px 0 4px}.oknote{font-size:12px;color:#63738c;line-height:1.5;margin-bottom:10px}#oktopics .topics{grid-template-columns:1fr;gap:12px}#oktopics .topic{padding:16px;box-shadow:none}#oktopics .topic h3{font-size:15px}
 </style></head><body>
 <nav class="nav wrap"><a class="brand" href="#inicio"><svg style="margin-right:8px" width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="10,30 30,18 30,82 10,70" fill="#C9A227"/><polygon points="35,15 65,15 65,85 35,85" fill="#1B2A4A"/><polygon points="46,40 54,40 54,46 60,46 60,54 54,54 54,60 46,60 46,54 40,54 40,46 46,46" fill="#ffffff"/><polygon points="70,18 90,30 90,70 70,82" fill="#C9A227"/></svg>Perspecta <span>Salud</span></a>
 <div class="navlinks"><a href="#como">Cómo funciona</a><a href="#muestra">Muestra gratis</a><a href="#combo">Combo</a><a href="#faq">Preguntas</a><a class="cta button" href="#lista">Unirme a la lista</a></div></nav>
@@ -151,7 +152,7 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.03em}
 <h2 style="font-size:22px;margin:6px 0 4px">Entérate el día que abra</h2>
 <small>Todavía no está a la venta. Si dejas tu correo, te escribimos cuando abra.</small>
 <div class="wl-steps"><b>Qué pasa si te unes</b>
-<ol><li>Guardamos tu correo y tu nivel.</li><li>Cuando abramos, te enviamos un correo con el enlace.</li><li>Ahí ves el precio y decides si compras. Recién ahí se paga.</li></ol>
+<ol><li>Guardamos tu correo, tu nivel y tu carrera o área.</li><li>Cuando abramos, te enviamos un correo con el enlace.</li><li>Ahí ves el precio y decides si compras. Recién ahí se paga.</li></ol>
 <b>Qué no tienes que hacer</b>
 <ul><li>No pagas nada ahora ni das datos de tarjeta.</li><li>No estás obligado a comprar. Puedes ignorar el correo.</li></ul></div>
 <div class="pricetag"><span style="font-size:12px;color:var(--muted)">Precio de lanzamiento previsto</span><div class="amount" id="price">S/ 6.00</div></div>
@@ -159,12 +160,14 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.03em}
 <form id="wlform" novalidate>
 <div><label for="em">Tu correo</label><input id="em" name="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required></div>
 <div><label for="nv">Tu nivel</label><select id="nv" name="nivel"><option>Pregrado</option><option>Maestría</option><option>Doctorado</option></select></div>
+<div><label for="ar">Tu carrera o área</label><input id="ar" name="area" type="text" list="arl" maxlength="80" placeholder="Ej. Obstetricia, Derecho, Gestión pública" autocomplete="off" required></div><datalist id="arl"></datalist>
 <button type="submit">Unirme a la lista (gratis)</button>
 <small id="err" style="color:#9b2c2c;display:none">Escribe un correo válido.</small></form>
 <div class="ok" id="ok"><b style="font-size:16px">Listo, estás en la lista.</b>
 <p style="margin:8px 0 6px">Guardamos <span id="okmail"></span> como <span id="oknv"></span>.</p>
 <b>Qué sigue</b><ol><li>No tienes que hacer nada más.</li><li>Cuando abramos, te escribimos a ese correo con el enlace.</li><li>Ahí ves el precio y decides. No se cobra nada antes.</li></ol>
-<small>Si no te llega, revisa spam o escríbenos por WhatsApp.</small></div>
+<small>Si no te llega, revisa spam o escríbenos por WhatsApp.</small>
+<div id="oktopics"></div></div>
 <small style="margin-top:10px">Solo usamos tu correo para avisarte del lanzamiento.</small></aside></section>
 
 <section class="section anchor" id="como"><div class="head"><span class="eyebrow">Cómo funciona</span><h2>De una idea difusa a un tema con puntaje</h2><p>Cuatro pasos, sin adivinar.</p></div>
@@ -211,16 +214,19 @@ var P=v==='6'?'S/ 6.00':'S/ 9.90';document.getElementById('price').textContent=P
 function ev(n,p){if(window.gtag)gtag('event',n,p)}
 ev('view_waitlist',{variant:v});
 document.getElementById('wlform').addEventListener('submit',function(e){e.preventDefault();
-var em=document.getElementById('em').value.trim(),er=document.getElementById('err');
-if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.style.display='block';return}er.style.display='none';
+var em=document.getElementById('em').value.trim(),er=document.getElementById('err'),ar=document.getElementById('ar').value.trim().slice(0,80);
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Escribe un correo válido.';er.style.display='block';return}
+if(!ar){er.textContent='Escribe tu carrera o área.';er.style.display='block';return}er.style.display='none';window.CUR_AREA=ar;
 var d={email:em,nivel:document.getElementById('nv').value,precio_variante:P,fecha:new Date().toISOString()};
 if(WAITLIST_ENDPOINT){var b=new URLSearchParams();b.append('entry.824161173',d.email);b.append('entry.1797159738',d.nivel);b.append('entry.138693157',d.precio_variante);b.append('entry.50526327',window.CUR_AREA||'');fetch(WAITLIST_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()}).catch(function(){})}
 ev('waitlist_signup',{variant:v});
-document.getElementById('okmail').textContent=em;document.getElementById('oknv').textContent='nivel '+d.nivel+(window.CUR_AREA?' y área '+window.CUR_AREA:'');this.style.display='none';document.querySelector('.wl-steps').style.display='none';document.getElementById('ok').style.display='block'});
+document.getElementById('okmail').textContent=em;document.getElementById('oknv').textContent='nivel '+d.nivel+' y área '+ar;if(window.renderOkTopics)window.renderOkTopics(ar);this.style.display='none';document.querySelector('.wl-steps').style.display='none';document.getElementById('ok').style.display='block'});
 
 (function(){
 var LOCK="<article class=\"topic locked\"><div class=\"blur\"><span class=\"card-badge\">Tu nivel</span><h3>Más temas viables para tu área, con enfoque, variables y puntaje listo para revisar</h3><dl><div><dt>Enfoque</dt><dd>Diseño, alcance y tipo de estudio sugeridos.</dd></div><div><dt>Variables</dt><dd>Variable 1, variable 2 y variables de control.</dd></div></dl><div class=\"finer\"><span>Factible <b>4</b></span><span>Interesante <b>4</b></span><span>Novedoso <b>3</b></span></div></div><div class=\"lock\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#8A6D1A\" stroke-width=\"2\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"11\" rx=\"2\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3\"/></svg><b>La lista completa se abre al lanzar</b><span>Incluye tu revisión gratis en Revisor de Tesis</span></div></article>";
 var D={
+'Obstetricia':[['Conocimiento sobre métodos anticonceptivos y su uso en adolescentes atendidas en un centro de salud','Cuantitativo, correlacional, transversal.','V1: nivel de conocimiento. V2: uso de métodos anticonceptivos. Control: edad, grado de instrucción.',[5,5,3,4,5]],['Cumplimiento de controles prenatales y complicaciones del embarazo en gestantes de un establecimiento de salud','Cuantitativo, correlacional, transversal.','V1: número de controles prenatales. V2: complicaciones del embarazo. Control: edad, paridad.',[4,5,3,4,5]]],
+'Gestión pública':[['Calidad del servicio percibida y satisfacción de usuarios en una municipalidad distrital','Cuantitativo, correlacional, transversal.','V1: calidad del servicio percibida. V2: satisfacción del usuario. Control: edad, tipo de trámite.',[5,4,3,5,4]],['Transparencia percibida y confianza ciudadana en gobiernos locales','Cuantitativo, correlacional, transversal.','V1: transparencia percibida. V2: confianza ciudadana. Control: edad, grado de instrucción.',[4,5,3,4,5]]],
 'Enfermería':[['Adherencia al tratamiento antihipertensivo y apoyo familiar en adultos mayores de un centro de salud','Cuantitativo, correlacional, transversal.','V1: apoyo familiar. V2: adherencia al tratamiento. Control: edad, tiempo de enfermedad.',[5,4,3,4,4]],['Conocimiento sobre lavado de manos y prácticas de higiene en personal de salud en formación','Cuantitativo, descriptivo, transversal.','V1: nivel de conocimiento. V2: prácticas observadas. Control: ciclo, experiencia clínica.',[5,4,2,5,4]]],
 'Psicología':[['Uso problemático del celular y calidad de sueño en estudiantes universitarios','Cuantitativo, correlacional, transversal.','V1: uso problemático del celular. V2: calidad del sueño. Control: ciclo, sexo.',[5,5,3,4,4]],['Estrés académico y estrategias de afrontamiento en estudiantes de último año','Cuantitativo, correlacional, transversal.','V1: estrés académico. V2: estrategias de afrontamiento. Control: carga horaria, trabajo.',[5,4,3,4,4]]],
 'Educación':[['Uso de recursos digitales y motivación hacia la lectura en estudiantes de primaria','Cuantitativo, cuasiexperimental.','V1: recursos digitales. V2: motivación lectora. Control: grado, hábito previo.',[4,5,3,4,4]],['Retroalimentación formativa y rendimiento en matemática en secundaria','Cuantitativo, correlacional, transversal.','V1: retroalimentación formativa. V2: rendimiento en matemática. Control: grado, horas de estudio.',[5,4,3,5,4]]],
@@ -230,21 +236,30 @@ var D={
 'Nutrición':[['Consumo de bebidas azucaradas y estado nutricional en escolares','Cuantitativo, correlacional, transversal.','V1: consumo de bebidas azucaradas. V2: IMC para la edad. Control: edad, sexo.',[5,5,3,4,5]],['Hábitos alimentarios y anemia en gestantes atendidas en un centro de salud','Cuantitativo, correlacional, transversal.','V1: hábitos alimentarios. V2: nivel de hemoglobina. Control: edad gestacional.',[4,5,3,4,5]]],
 'Contabilidad':[['Control interno y morosidad en cuentas por cobrar de microempresas','Cuantitativo, correlacional, transversal.','V1: control interno. V2: nivel de morosidad. Control: antigüedad, rubro.',[5,4,3,5,4]],['Formalización tributaria y acceso a financiamiento en emprendedores','Cuantitativo, correlacional, transversal.','V1: formalización tributaria. V2: acceso a financiamiento. Control: rubro.',[4,4,3,4,5]]]
 };
-var K={'enferm':'Enfermería','obstet':'Enfermería','psicol':'Psicología','educ':'Educación','pedag':'Educación','docen':'Educación','administ':'Administración','negocio':'Administración','marketing':'Administración','gestión':'Administración','gestion':'Administración','derech':'Derecho','jurid':'Derecho','abog':'Derecho','civil':'Ingeniería civil','construc':'Ingeniería civil','nutri':'Nutrición','diet':'Nutrición','contab':'Contabilidad','tribut':'Contabilidad','financ':'Contabilidad'};
+function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+var M={};Object.keys(D).forEach(function(k){M[norm(k)]=k});
+[['educacion primaria','Educación'],['educacion secundaria','Educación'],['educacion inicial','Educación'],['administracion de empresas','Administración'],['ingenieria civil','Ingeniería civil'],['nutricion y dietetica','Nutrición'],['contabilidad y finanzas','Contabilidad'],['obstetricia y puericultura','Obstetricia']].forEach(function(p){M[p[0]]=p[1]});
+function resolve(t){return M[norm(t)]||null}
 window.CUR_AREA='';var chips=document.getElementById('chips'),res=document.getElementById('res'),msg=document.getElementById('areamsg');
 function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function cards(area){var h='';D[area].forEach(function(t){var f=t[3],tot=f.reduce(function(a,b){return a+b},0);
+  h+='<article class="topic"><span class="card-badge">Pregrado · '+esc(area)+'</span><h3>'+esc(t[0])+'</h3><dl><div><dt>Enfoque</dt><dd>'+esc(t[1])+'</dd></div><div><dt>Variables</dt><dd>'+esc(t[2])+'</dd></div></dl><div class="finer"><span>Factible <b>'+f[0]+'</b></span><span>Interesante <b>'+f[1]+'</b></span><span>Novedoso <b>'+f[2]+'</b></span><span>Ético <b>'+f[3]+'</b></span><span>Relevante <b>'+f[4]+'</b></span></div><div class="total">Puntaje FINER: '+tot+'/25</div></article>'});return h}
+function noEx(t){return 'Todavía no tenemos ejemplo preparado para "'+esc(t)+'". Te mostramos 2 de muestra de otra área (Psicología) para que veas el formato. Tu área queda guardada en la lista.'}
 function show(area,note){
  [].forEach.call(chips.children,function(c){c.classList.toggle('on',c.textContent===area)});
- var h='';D[area].forEach(function(t){var f=t[3],tot=f.reduce(function(a,b){return a+b},0);
-  h+='<article class="topic"><span class="card-badge">Pregrado · '+esc(area)+'</span><h3>'+esc(t[0])+'</h3><dl><div><dt>Enfoque</dt><dd>'+esc(t[1])+'</dd></div><div><dt>Variables</dt><dd>'+esc(t[2])+'</dd></div></dl><div class="finer"><span>Factible <b>'+f[0]+'</b></span><span>Interesante <b>'+f[1]+'</b></span><span>Novedoso <b>'+f[2]+'</b></span><span>Ético <b>'+f[3]+'</b></span><span>Relevante <b>'+f[4]+'</b></span></div><div class="total">Puntaje FINER: '+tot+'/25</div></article>'});
- res.innerHTML=h+LOCK;
- if(note){msg.textContent=note;msg.style.display='block'}else{msg.style.display='none'}
+ res.innerHTML=cards(area)+LOCK;
+ if(note){msg.innerHTML=note;msg.style.display='block'}else{msg.style.display='none'}
 }
-Object.keys(D).forEach(function(a){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=a;b.onclick=function(){document.getElementById('areain').value='';window.CUR_AREA=a;show(a)};chips.appendChild(b)});
+window.renderOkTopics=function(t){var k=resolve(t),h='<div class="oktitle">Tus 2 temas de muestra</div>';
+ if(k){h+='<p class="oknote">Para '+esc(k)+', nivel pregrado.</p>'+cards(k)}else{h+='<p class="oknote">'+noEx(t)+'</p>'+cards('Psicología')}
+ document.getElementById('oktopics').innerHTML='<div class="topics">'+h.replace('<div class="oktitle">','</div><div class="oktitle">').replace('</div><div class="oktitle">','<div class="oktitle">')+'</div>';
+ var o=document.getElementById('oktopics');o.innerHTML='<div class="oktitle">Tus 2 temas de muestra</div>'+(k?'<p class="oknote">Para '+esc(k)+', nivel pregrado. La lista completa y tu revisión gratis se abren al lanzar.</p>':'<p class="oknote">'+noEx(t)+'</p>')+'<div class="topics">'+cards(k||'Psicología')+'</div>'};
+var dl=document.getElementById('arl');
+Object.keys(D).forEach(function(a){var o=document.createElement('option');o.value=a;dl.appendChild(o);var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=a;b.onclick=function(){document.getElementById('areain').value=a;document.getElementById('ar').value=a;show(a)};chips.appendChild(b)});
 document.getElementById('areaf').addEventListener('submit',function(e){e.preventDefault();
- var q=document.getElementById('areain').value.trim().toLowerCase();if(!q)return;
- window.CUR_AREA=document.getElementById('areain').value.trim().slice(0,80);var hit=null;Object.keys(K).forEach(function(k){if(!hit&&q.indexOf(k)>-1)hit=K[k]});
- if(hit)show(hit);else show('Psicología','Todavía no tenemos ejemplo preparado para "'+document.getElementById('areain').value.trim().replace(/[<>&]/g,'')+'". Te mostramos 2 de muestra de otra área para que veas el formato. Si te unes a la lista, guardamos tu área para tenerla en cuenta.')});
+ var t=document.getElementById('areain').value.trim().slice(0,80);if(!t)return;
+ document.getElementById('ar').value=t;var k=resolve(t);
+ if(k)show(k);else show('Psicología',noEx(t))});
 show('Enfermería');
 })();
 </script></body></html>
