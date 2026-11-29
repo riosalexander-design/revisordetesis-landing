@@ -114,6 +114,7 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.03em}
 .wl input,.wl select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#FBF7EC;color:var(--ink)}
 .wl button{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15px;background:var(--cyan);color:#1B2A4A;padding:14px 19px;border-radius:8px;box-shadow:0 9px 24px #C9A2272e}
 .wl .ok{display:none;background:#F7EDD3;border-radius:10px;padding:14px;color:var(--navy);font-weight:600;font-size:14px;line-height:1.5}
+.wl-steps{background:#FBF7EC;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:13px;line-height:1.55;color:var(--ink)}.wl-steps b,.ok b{color:var(--navy)}.wl-steps ol,.wl-steps ul,.ok ol{margin:4px 0 8px 18px}.wl .ok p{font-weight:400;font-size:14px;line-height:1.5;color:var(--ink)}.wl .ok{margin-top:12px}.ok ol{font-weight:400;margin:4px 0 8px 18px;text-align:left}.ok{text-align:left}
 .old{color:var(--muted);text-decoration:line-through;font-size:15px}
 .topics{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .topic{border:1px solid var(--line);border-radius:16px;background:#fff;padding:22px;box-shadow:0 8px 25px #1B2A4A10;position:relative}
@@ -135,6 +136,8 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.03em}
 .bundle p{color:var(--muted);line-height:1.65;font-size:15px}
 .note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.6}
 @media(max-width:900px){.topics,.lvl,.bundle{grid-template-columns:1fr}.bundle{padding:26px}}
+.picker{max-width:760px;margin:0 auto 20px;text-align:center}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}.chip{border:1px solid var(--line);background:#fff;color:var(--navy);font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.areaf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.areaf input{flex:1 1 240px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:14px Inter,sans-serif;background:#fff}.areaf .button{border:0;cursor:pointer;background:#C9A227;box-shadow:none;color:#1B2A4A;padding:12px 18px;border-radius:10px;font-size:14px}#areamsg{text-align:center;margin-bottom:14px}@media(max-width:700px){.topics{grid-template-columns:1fr}}
+#res .locked{grid-column:1/-1}#res .locked .blur{min-height:120px}
 </style></head><body>
 <nav class="nav wrap"><a class="brand" href="#inicio"><svg style="margin-right:8px" width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="10,30 30,18 30,82 10,70" fill="#C9A227"/><polygon points="35,15 65,15 65,85 35,85" fill="#1B2A4A"/><polygon points="46,40 54,40 54,46 60,46 60,54 54,54 54,60 46,60 46,54 40,54 40,46 46,46" fill="#ffffff"/><polygon points="70,18 90,30 90,70 70,82" fill="#C9A227"/></svg>Perspecta <span>Salud</span></a>
 <div class="navlinks"><a href="#como">Cómo funciona</a><a href="#muestra">Muestra gratis</a><a href="#combo">Combo</a><a href="#faq">Preguntas</a><a class="cta button" href="#lista">Unirme a la lista</a></div></nav>
@@ -144,15 +147,24 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.03em}
 <p>Recibe temas de investigación para tu nivel, cada uno con su enfoque, sus variables y un puntaje FINER que te dice qué tan factible, novedoso y relevante es. Y tu primera revisión en Revisor de Tesis, incluida.</p>
 <div class="actions"><a class="button" href="#lista">Unirme a la lista de espera</a><a class="textlink" href="#muestra">Ver 2 temas de muestra →</a></div>
 <div class="trust"><span>Pregrado, Maestría y Doctorado</span><span>Sin pago ahora</span><span>Aviso por correo</span></div></div>
-<aside class="wl" id="lista"><span class="eyebrow">Precio de lanzamiento previsto</span>
-<div class="pricetag"><div class="amount" id="price">S/ 6.00</div><span class="old" id="old"></span></div>
-<small>Un solo pago por tu paquete de temas, con 1 revisión gratis en Revisor de Tesis. <b>Todavía no cobramos nada.</b> Déjanos tu correo y te avisamos cuando abramos.</small>
+<aside class="wl" id="lista"><span class="eyebrow">Lista de espera · gratis, sin pago</span>
+<h2 style="font-size:22px;margin:6px 0 4px">Entérate el día que abra</h2>
+<small>Todavía no está a la venta. Si dejas tu correo, te escribimos cuando abra.</small>
+<div class="wl-steps"><b>Qué pasa si te unes</b>
+<ol><li>Guardamos tu correo y tu nivel.</li><li>Cuando abramos, te enviamos un correo con el enlace.</li><li>Ahí ves el precio y decides si compras. Recién ahí se paga.</li></ol>
+<b>Qué no tienes que hacer</b>
+<ul><li>No pagas nada ahora ni das datos de tarjeta.</li><li>No estás obligado a comprar. Puedes ignorar el correo.</li></ul></div>
+<div class="pricetag"><span style="font-size:12px;color:var(--muted)">Precio de lanzamiento previsto</span><div class="amount" id="price">S/ 6.00</div></div>
+<small>Incluye tu primera revisión gratis en Revisor de Tesis. El precio puede cambiar antes de abrir.</small>
 <form id="wlform" novalidate>
 <div><label for="em">Tu correo</label><input id="em" name="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required></div>
 <div><label for="nv">Tu nivel</label><select id="nv" name="nivel"><option>Pregrado</option><option>Maestría</option><option>Doctorado</option></select></div>
-<button type="submit">Unirme a la lista</button>
+<button type="submit">Unirme a la lista (gratis)</button>
 <small id="err" style="color:#9b2c2c;display:none">Escribe un correo válido.</small></form>
-<div class="ok" id="ok">Listo, estás en la lista. Te escribiremos cuando abra. Sin pago ni compromiso.</div>
+<div class="ok" id="ok"><b style="font-size:16px">Listo, estás en la lista.</b>
+<p style="margin:8px 0 6px">Guardamos <span id="okmail"></span> como <span id="oknv"></span>.</p>
+<b>Qué sigue</b><ol><li>No tienes que hacer nada más.</li><li>Cuando abramos, te escribimos a ese correo con el enlace.</li><li>Ahí ves el precio y decides. No se cobra nada antes.</li></ol>
+<small>Si no te llega, revisa spam o escríbenos por WhatsApp.</small></div>
 <small style="margin-top:10px">Solo usamos tu correo para avisarte del lanzamiento.</small></aside></section>
 
 <section class="section anchor" id="como"><div class="head"><span class="eyebrow">Cómo funciona</span><h2>De una idea difusa a un tema con puntaje</h2><p>Cuatro pasos, sin adivinar.</p></div>
@@ -161,13 +173,11 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.03em}
 <div class="step"><div class="number">3</div><h3>Compáralos con FINER</h3><p>Cada tema recibe puntaje en Factible, Interesante, Novedoso, Ético y Relevante.</p></div>
 <div class="step"><div class="number">4</div><h3>Revisa y avanza</h3><p>Usa tu revisión gratis en Revisor de Tesis cuando tengas tu proyecto armado.</p></div></div></section>
 
-<section class="section soft anchor" id="muestra"><div class="head"><span class="eyebrow">Muestra gratis</span><h2>Así se ve un resultado</h2><p>Dos temas completos para que veas el nivel de detalle. El resto se abre cuando lance la herramienta.</p></div>
-<div class="topics"><article class="topic"><span class="card-badge">Pregrado · Enfermería</span><h3>Adherencia al tratamiento antihipertensivo y apoyo familiar en adultos mayores de un centro de salud</h3>
-<dl><div><dt>Enfoque</dt><dd>Cuantitativo, correlacional, transversal.</dd></div><div><dt>Variables</dt><dd>V1: nivel de apoyo familiar. V2: adherencia al tratamiento. Control: edad, tiempo de enfermedad.</dd></div></dl>
-<div class="finer"><span>Factible <b>5</b></span><span>Interesante <b>4</b></span><span>Novedoso <b>3</b></span><span>Ético <b>4</b></span><span>Relevante <b>4</b></span></div><div class="total">Puntaje FINER: 20/25</div></article><article class="topic"><span class="card-badge">Pregrado · Psicología</span><h3>Uso problemático del celular y calidad de sueño en estudiantes universitarios</h3>
-<dl><div><dt>Enfoque</dt><dd>Cuantitativo, correlacional, transversal.</dd></div><div><dt>Variables</dt><dd>V1: uso problemático del celular. V2: calidad del sueño. Control: ciclo de estudios, sexo.</dd></div></dl>
-<div class="finer"><span>Factible <b>5</b></span><span>Interesante <b>5</b></span><span>Novedoso <b>3</b></span><span>Ético <b>4</b></span><span>Relevante <b>4</b></span></div><div class="total">Puntaje FINER: 21/25</div></article><article class="topic locked"><div class="blur"><span class="card-badge">Pregrado</span><h3>Tema viable número 3 con su enfoque, variables y puntaje listo para revisar</h3><dl><div><dt>Enfoque</dt><dd>Diseño, alcance y tipo de estudio sugeridos.</dd></div><div><dt>Variables</dt><dd>Variable 1, variable 2 y variables de control.</dd></div></dl><div class="finer"><span>Factible <b>4</b></span><span>Interesante <b>4</b></span><span>Novedoso <b>3</b></span></div></div><div class="lock"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A6D1A" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Se desbloquea al abrir</b><span>Únete a la lista y te avisamos</span></div></article><article class="topic locked"><div class="blur"><span class="card-badge">Pregrado</span><h3>Tema viable número 4 con su enfoque, variables y puntaje listo para revisar</h3><dl><div><dt>Enfoque</dt><dd>Diseño, alcance y tipo de estudio sugeridos.</dd></div><div><dt>Variables</dt><dd>Variable 1, variable 2 y variables de control.</dd></div></dl><div class="finer"><span>Factible <b>4</b></span><span>Interesante <b>4</b></span><span>Novedoso <b>3</b></span></div></div><div class="lock"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A6D1A" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Se desbloquea al abrir</b><span>Únete a la lista y te avisamos</span></div></article></div>
-<p class="note">Ejemplos ilustrativos. Los puntajes FINER son una guía para comparar opciones, no una garantía de aprobación. Tu asesor tiene la última palabra sobre tu tema.</p></section>
+<section class="section soft anchor" id="muestra"><div class="head"><span class="eyebrow">Pruébalo ahora · gratis</span><h2>Elige tu área y mira 2 temas de muestra</h2><p>Ves al instante cómo sale un resultado: título, enfoque, variables y puntaje FINER. La lista completa por nivel y tu revisión gratis se abren al lanzar.</p></div>
+<div class="picker"><div class="chips" id="chips"></div><form id="areaf" class="areaf"><input id="areain" type="text" placeholder="O escribe tu carrera o área (ej. Nutrición)" aria-label="Tu carrera o área"><button class="button" type="submit">Ver mis 2 temas</button></form></div>
+<p class="note" id="areamsg" style="display:none"></p>
+<div class="topics" id="res"></div>
+<p style="text-align:center;margin:18px 0 6px"><a class="button" href="#lista" style="background:#C9A227;color:#1B2A4A;padding:12px 20px;border-radius:10px">Unirme a la lista (gratis) para recibir la lista completa</a></p><p class="note">Ejemplos preparados por área, no se generan en vivo. Son ilustrativos: los puntajes FINER son una guía para comparar opciones, no una garantía de aprobación. Tu asesor tiene la última palabra sobre tu tema.</p></section>
 
 <section class="section"><div class="head"><span class="eyebrow">Para cada nivel</span><h2>Temas pensados para lo que se exige en tu nivel</h2></div>
 <div class="lvl"><div class="card"><span class="card-badge">Pregrado</span><h3>Tesis y trabajos de titulación</h3><p>Temas acotados y factibles en el tiempo que tienes, con diseño y variables claras.</p></div>
@@ -180,6 +190,7 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.03em}
 <div class="checks"><div>Temas viables para tu nivel</div><div>Enfoque y variables por tema</div><div>Puntaje FINER para comparar</div><div>Guía rápida para chequear novedad</div><div>1 revisión gratis en Revisor de Tesis</div></div></div></div></section>
 
 <section class="section anchor" id="faq"><div class="head"><h2>Preguntas frecuentes</h2></div><div class="faq">
+<details><summary>¿Qué pasa cuando dejo mi correo?</summary><p>Lo guardamos junto con tu nivel y te escribimos cuando abramos, con el enlace. No se cobra nada al unirte y no estás obligado a comprar.</p></details>
 <details><summary>¿Ya puedo pagar?</summary><p>Todavía no. Estamos abriendo una lista de espera. Cuando lancemos te avisamos por correo y decides entonces.</p></details>
 <details><summary>¿Me garantizan que mi tema será aprobado?</summary><p>No. La herramienta te propone opciones y las ordena con criterios claros. La aprobación depende de tu asesor y de los requisitos de tu institución.</p></details>
 <details><summary>¿Qué es el puntaje FINER?</summary><p>Un criterio usado en investigación para evaluar una idea: Factible, Interesante, Novedoso, Ético y Relevante. Aquí cada uno va de 1 a 5.</p></details>
@@ -203,7 +214,37 @@ document.getElementById('wlform').addEventListener('submit',function(e){e.preven
 var em=document.getElementById('em').value.trim(),er=document.getElementById('err');
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.style.display='block';return}er.style.display='none';
 var d={email:em,nivel:document.getElementById('nv').value,precio_variante:P,fecha:new Date().toISOString()};
-if(WAITLIST_ENDPOINT){var b=new URLSearchParams();b.append('entry.824161173',d.email);b.append('entry.1797159738',d.nivel);b.append('entry.138693157',d.precio_variante);fetch(WAITLIST_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()}).catch(function(){})}
+if(WAITLIST_ENDPOINT){var b=new URLSearchParams();b.append('entry.824161173',d.email);b.append('entry.1797159738',d.nivel);b.append('entry.138693157',d.precio_variante);b.append('entry.50526327',window.CUR_AREA||'');fetch(WAITLIST_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()}).catch(function(){})}
 ev('waitlist_signup',{variant:v});
-this.style.display='none';document.getElementById('ok').style.display='block'});
+document.getElementById('okmail').textContent=em;document.getElementById('oknv').textContent='nivel '+d.nivel+(window.CUR_AREA?' y área '+window.CUR_AREA:'');this.style.display='none';document.querySelector('.wl-steps').style.display='none';document.getElementById('ok').style.display='block'});
+
+(function(){
+var LOCK="<article class=\"topic locked\"><div class=\"blur\"><span class=\"card-badge\">Tu nivel</span><h3>Más temas viables para tu área, con enfoque, variables y puntaje listo para revisar</h3><dl><div><dt>Enfoque</dt><dd>Diseño, alcance y tipo de estudio sugeridos.</dd></div><div><dt>Variables</dt><dd>Variable 1, variable 2 y variables de control.</dd></div></dl><div class=\"finer\"><span>Factible <b>4</b></span><span>Interesante <b>4</b></span><span>Novedoso <b>3</b></span></div></div><div class=\"lock\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#8A6D1A\" stroke-width=\"2\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"11\" rx=\"2\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3\"/></svg><b>La lista completa se abre al lanzar</b><span>Incluye tu revisión gratis en Revisor de Tesis</span></div></article>";
+var D={
+'Enfermería':[['Adherencia al tratamiento antihipertensivo y apoyo familiar en adultos mayores de un centro de salud','Cuantitativo, correlacional, transversal.','V1: apoyo familiar. V2: adherencia al tratamiento. Control: edad, tiempo de enfermedad.',[5,4,3,4,4]],['Conocimiento sobre lavado de manos y prácticas de higiene en personal de salud en formación','Cuantitativo, descriptivo, transversal.','V1: nivel de conocimiento. V2: prácticas observadas. Control: ciclo, experiencia clínica.',[5,4,2,5,4]]],
+'Psicología':[['Uso problemático del celular y calidad de sueño en estudiantes universitarios','Cuantitativo, correlacional, transversal.','V1: uso problemático del celular. V2: calidad del sueño. Control: ciclo, sexo.',[5,5,3,4,4]],['Estrés académico y estrategias de afrontamiento en estudiantes de último año','Cuantitativo, correlacional, transversal.','V1: estrés académico. V2: estrategias de afrontamiento. Control: carga horaria, trabajo.',[5,4,3,4,4]]],
+'Educación':[['Uso de recursos digitales y motivación hacia la lectura en estudiantes de primaria','Cuantitativo, cuasiexperimental.','V1: recursos digitales. V2: motivación lectora. Control: grado, hábito previo.',[4,5,3,4,4]],['Retroalimentación formativa y rendimiento en matemática en secundaria','Cuantitativo, correlacional, transversal.','V1: retroalimentación formativa. V2: rendimiento en matemática. Control: grado, horas de estudio.',[5,4,3,5,4]]],
+'Administración':[['Clima laboral y rotación de personal en pequeñas empresas de servicios','Cuantitativo, correlacional, transversal.','V1: clima laboral. V2: intención de rotación. Control: antigüedad, área.',[5,4,3,4,4]],['Marketing digital y fidelización de clientes en negocios locales de comida','Cuantitativo, correlacional, transversal.','V1: acciones de marketing digital. V2: fidelización. Control: tiempo en el mercado.',[4,5,3,4,4]]],
+'Derecho':[['Conocimiento de derechos del consumidor y reclamos presentados por usuarios de servicios financieros','Cuantitativo, descriptivo, transversal.','V1: conocimiento de derechos. V2: frecuencia de reclamos. Control: edad, instrucción.',[4,4,3,4,4]],['Teletrabajo y cumplimiento de derechos laborales en trabajadores administrativos','Mixto, descriptivo.','V1: modalidad de teletrabajo. V2: cumplimiento percibido de derechos. Control: sector.',[4,5,3,4,5]]],
+'Ingeniería civil':[['Adición de fibras recicladas y resistencia a compresión del concreto en probetas de laboratorio','Cuantitativo, experimental.','V1: porcentaje de fibra. V2: resistencia a compresión. Control: relación agua/cemento.',[4,4,3,5,4]],['Gestión de residuos de obra y costo en proyectos de vivienda de pequeña escala','Cuantitativo, descriptivo.','V1: gestión de residuos. V2: costo adicional. Control: tamaño de obra.',[4,4,3,5,4]]],
+'Nutrición':[['Consumo de bebidas azucaradas y estado nutricional en escolares','Cuantitativo, correlacional, transversal.','V1: consumo de bebidas azucaradas. V2: IMC para la edad. Control: edad, sexo.',[5,5,3,4,5]],['Hábitos alimentarios y anemia en gestantes atendidas en un centro de salud','Cuantitativo, correlacional, transversal.','V1: hábitos alimentarios. V2: nivel de hemoglobina. Control: edad gestacional.',[4,5,3,4,5]]],
+'Contabilidad':[['Control interno y morosidad en cuentas por cobrar de microempresas','Cuantitativo, correlacional, transversal.','V1: control interno. V2: nivel de morosidad. Control: antigüedad, rubro.',[5,4,3,5,4]],['Formalización tributaria y acceso a financiamiento en emprendedores','Cuantitativo, correlacional, transversal.','V1: formalización tributaria. V2: acceso a financiamiento. Control: rubro.',[4,4,3,4,5]]]
+};
+var K={'enferm':'Enfermería','obstet':'Enfermería','psicol':'Psicología','educ':'Educación','pedag':'Educación','docen':'Educación','administ':'Administración','negocio':'Administración','marketing':'Administración','gestión':'Administración','gestion':'Administración','derech':'Derecho','jurid':'Derecho','abog':'Derecho','civil':'Ingeniería civil','construc':'Ingeniería civil','nutri':'Nutrición','diet':'Nutrición','contab':'Contabilidad','tribut':'Contabilidad','financ':'Contabilidad'};
+window.CUR_AREA='';var chips=document.getElementById('chips'),res=document.getElementById('res'),msg=document.getElementById('areamsg');
+function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function show(area,note){
+ [].forEach.call(chips.children,function(c){c.classList.toggle('on',c.textContent===area)});
+ var h='';D[area].forEach(function(t){var f=t[3],tot=f.reduce(function(a,b){return a+b},0);
+  h+='<article class="topic"><span class="card-badge">Pregrado · '+esc(area)+'</span><h3>'+esc(t[0])+'</h3><dl><div><dt>Enfoque</dt><dd>'+esc(t[1])+'</dd></div><div><dt>Variables</dt><dd>'+esc(t[2])+'</dd></div></dl><div class="finer"><span>Factible <b>'+f[0]+'</b></span><span>Interesante <b>'+f[1]+'</b></span><span>Novedoso <b>'+f[2]+'</b></span><span>Ético <b>'+f[3]+'</b></span><span>Relevante <b>'+f[4]+'</b></span></div><div class="total">Puntaje FINER: '+tot+'/25</div></article>'});
+ res.innerHTML=h+LOCK;
+ if(note){msg.textContent=note;msg.style.display='block'}else{msg.style.display='none'}
+}
+Object.keys(D).forEach(function(a){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=a;b.onclick=function(){document.getElementById('areain').value='';window.CUR_AREA=a;show(a)};chips.appendChild(b)});
+document.getElementById('areaf').addEventListener('submit',function(e){e.preventDefault();
+ var q=document.getElementById('areain').value.trim().toLowerCase();if(!q)return;
+ window.CUR_AREA=document.getElementById('areain').value.trim().slice(0,80);var hit=null;Object.keys(K).forEach(function(k){if(!hit&&q.indexOf(k)>-1)hit=K[k]});
+ if(hit)show(hit);else show('Psicología','Todavía no tenemos ejemplo preparado para "'+document.getElementById('areain').value.trim().replace(/[<>&]/g,'')+'". Te mostramos 2 de muestra de otra área para que veas el formato. Si te unes a la lista, guardamos tu área para tenerla en cuenta.')});
+show('Enfermería');
+})();
 </script></body></html>
